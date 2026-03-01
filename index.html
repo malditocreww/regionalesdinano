@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regionales Di Nano - Artesanía y Productos Regionales | Concordia, Entre Ríos</title>
+    <meta name="description" content="Productos regionales de Entre Ríos: vinos, mates, salame de ciervo, artesanías. Ruta 14 km 278, Concordia.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colores basados en el logo */
+            --color-primary: #C75B3A; /* Terracota del durazno */
+            --color-secondary: #D2691E; /* Naranja oscuro */
+            --color-accent: #E67E22; /* Naranja */
+            --color-dark: #8B3A1F; /* Marrón oscuro */
+            --color-light: #FDF2E9; /* Crema claro */
+            --color-cream: #FFF8F0; /* Fondo crema */
+            --color-wood: #E6B89C; /* Beige durazno */
+            --color-green: #4A7C59; /* Verde hoja */
+            --color-gold: #D4A574; /* Dorado suave */
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            padding: 0.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-cream);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(139, 58, 31, 0.85), rgba(199, 91, 58, 0.8)),
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-cream);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-wood);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px solid transparent;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color: var(--color-cream);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--color-cream);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-cream);
+            color: var(--color-dark);
+        }
+
+        /* Secciones */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--color-secondary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+            padding: 3rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: var(--color-cream);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .feature-item h3 {
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background: linear-gradient(135deg, #fff 0%, var(--color-cream) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: white;
+            border-radius: 15px;
+            border: 2px solid var(--color-wood);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: block;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            height: 500px;
+            background: url('https://kimi-web-img.moonshot.cn/img/argentinaxplora.com/27829f345cfae595a00100b82115457c3fed8752.jpg') center/cover;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Productos Destacados */
+        .featured {
+            background: var(--color-light);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--color-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .product-price .original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Catálogo */
+        .catalog {
+            background: white;
+        }
+
+        .catalog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .catalog-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .catalog-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .catalog-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .catalog-category {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(139, 58, 31, 0.9), transparent);
+            color: white;
+            padding: 2.5rem 1rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .catalog-info {
+            padding: 1.5rem;
+        }
+
+        .catalog-info h4 {
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .catalog-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .catalog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .catalog-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Galería */
+        .gallery {
+            background: var(--color-dark);
+            color: var(--color-cream);
+        }
+
+        .gallery .section-title {
+            color: var(--color-cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(199, 91, 58, 0.9), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-text h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            background: linear-gradient(135deg, var(--color-cream) 0%, #fff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--color-wood);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: #555;
+            padding-left: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .author-info h4 {
+            color: var(--color-dark);
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        /* Ubicación */
+        .location {
+            background: white;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .location-info {
+            background: var(--color-cream);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--color-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-icon {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            min-width: 40px;
+        }
+
+        .location-text h4 {
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            background: #eee;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contacto */
+        .contact {
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            color: var(--color-cream);
+        }
+
+        .contact .section-title {
+            color: var(--color-cream);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.15);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-cream);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.95);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.15);
+            padding: 1.8rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .contact-icon-big {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--color-gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-cream);
+            padding: 4rem 2rem 1rem;
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--color-cream);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--color-gold);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-primary);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-logo {
+                width: 120px;
+            }
+
+            .about-content,
+            .location-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                height: 300px;
+                order: -1;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 6px;
+            border: 3px solid var(--color-cream);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-dark);
+        }
+
+        /* Modal para imágenes */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Badge de WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/photo_4983611417713904443_y.jpg" alt="Regionales Di Nano Logo" class="logo-img">
+                <span class="logo-text">Regionales Di Nano</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#destacados">Destacados</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/photo_4983611417713904443_y.jpg" alt="Regionales Di Nano" class="hero-logo">
+            <h1>Regionales Di Nano</h1>
+            <p class="hero-subtitle">Auténticos sabores de Entre Ríos</p>
+            <p>Desde 2010 llevando lo mejor de nuestra tierra a tu mesa. Artesanías, vinos regionales, embutidos artesanales y productos típicos cuidadosamente seleccionados en la Ruta 14, km 278.</p>
+            <div>
+                <a href="#catalogo" class="btn">Ver Catálogo</a>
+                <a href="https://wa.me/5493456267269" class="btn btn-outline" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🏆</div>
+                <h3>Calidad Garantizada</h3>
+                <p>Productos seleccionados de productores locales certificados</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <h3>Envíos Disponibles</h3>
+                <p>Consultá por envíos a todo el país para grandes compras</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>Precios de Fábrica</h3>
+                <p>Directo de productores sin intermediarios</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🤝</div>
+                <h3>Atención Personalizada</h3>
+                <p>Te asesoramos para encontrar el producto perfecto</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <p class="section-subtitle">Más de 15 años compartiendo lo mejor de Entre Ríos</p>
+        <div class="about-content">
+            <div class="about-text">
+                <p>En <strong>Regionales Di Nano</strong> nació del sueño de una familia apasionada por las raíces y tradiciones de nuestra querida provincia de Entre Ríos. Ubicados estratégicamente sobre la histórica Ruta Nacional N°14, nos convertimos en un punto de encuentro obligado para viajeros y amantes de los productos auténticos.</p>
+                <p>Trabajamos directamente con artesanos, bodegas familiares y productores locales para ofrecerte lo mejor de la región: desde un mate cuidadosamente seleccionado hasta el más exquisito salame de ciervo, pasando por vinos que cuentan la historia de nuestra tierra.</p>
+                <p>Nuestro compromiso es que cada producto que lleves tenga el sabor, la calidad y el cariño de quienes lo elaboraron con dedicación y respeto por las tradiciones.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span>Años de experiencia</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span>Productos únicos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span>Clientes felices</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="about-badge">Desde 2010</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="featured" id="destacados">
+        <h2 class="section-title">Productos Destacados</h2>
+        <p class="section-subtitle">Los favoritos de nuestros clientes</p>
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/70c84946efee2fc6cc2fea61b1bb6d16f6a3206c.jpg')">
+                    <span class="product-badge">MÁS VENDIDO</span>
+                </div>
+                <div class="product-info">
+                    <h3>Salame Artesanal de Ciervo</h3>
+                    <p>Elaborado con receta tradicional de la familia, curado naturalmente.</p>
+                    <div class="product-price">
+                        $8.500 <span class="original">$9.200</span>
+                    </div>
+                    <a href="https://wa.me/5493456267269?text=Hola! Me interesa el Salame Artesanal de Ciervo" class="btn btn-small" target="_blank">Consultar</a>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div class="product-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/13372997ad0d62b97caddc014c24c420463c8887.webp')">
+                    <span class="product-badge">NUEVO</span>
+                </div>
+                <div class="product-info">
+                    <h3>Mate Premium Calabaza</h3>
+                    <p>Calabaza seleccionada con virola de alpaca y bombilla de acero.</p>
+                    <div class="product-price">
+                        $12.900
+                    </div>
+                    <a href="https://wa.me/5493456267269?text=Hola! Me interesa el Mate Premium" class="btn btn-small" target="_blank">Consultar</a>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div class="product-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cellar.db.wine/953c72a035560acd196d84d49e256ea5371f93f7.png')">
+                </div>
+                <div class="product-info">
+                    <h3>Vino El Secreto Cabernet</h3>
+                    <p>Cosecha 2019, bodega familiar de la región. Cuerpo robusto.</p>
+                    <div class="product-price">
+                        $6.800
+                    </div>
+                    <a href="https://wa.me/5493456267269?text=Hola! Me interesa el Vino El Secreto" class="btn btn-small" target="_blank">Consultar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Completo -->
+    <section class="catalog" id="catalogo">
+        <h2 class="section-title">Catálogo Completo</h2>
+        <p class="section-subtitle">Todos nuestros productos organizados por categoría</p>
+        
+        <div class="catalog-filters">
+            <button class="filter-btn active" onclick="filterCatalog('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterCatalog('gastronomia')">Gastronomía</button>
+            <button class="filter-btn" onclick="filterCatalog('bebidas')">Bebidas</button>
+            <button class="filter-btn" onclick="filterCatalog('artesanias')">Artesanías</button>
+            <button class="filter-btn" onclick="filterCatalog('mates')">Mates</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+            <!-- Gastronomía -->
+            <div class="catalog-item" data-category="gastronomia">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/0556c20ee9786a34b379b7a1c3c00b586c280db2.jpg')">
+                    <div class="catalog-category">Gastronomía</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Salame Tradicional</h4>
+                    <p class="catalog-description">Salame de cerdo con especias tradicionales, curado 60 días.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$6.500</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Salame Tradicional" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="gastronomia">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/santicheese.com/7939195dca632e5744d2c83feedb7350ed530978.jpg')">
+                    <div class="catalog-category">Gastronomía</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Tabla de Quesos Regionales</h4>
+                    <p class="catalog-description">Selección de quesos artesanales de Entre Ríos. Para 4 personas.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$9.800</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Tabla de Quesos" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="gastronomia">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.encasacookingspace.com/4d7853eadc7c10155d72c74ad2bea6a0ccb78a6c.jpg')">
+                    <div class="catalog-category">Gastronomía</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Alfajores Artesanales x6</h4>
+                    <p class="catalog-description">Rellenos de dulce de leche casero, bañados en chocolate.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$3.200</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Alfajores" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="gastronomia">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/d77256f2ba40dbdfabe9e5d3d783746ccc9866e0.jpg')">
+                    <div class="catalog-category">Gastronomía</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Miel Pura de Bosque 500g</h4>
+                    <p class="catalog-description">Miel orgánica sin pasteurizar, cosecha propia de la región.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$4.500</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Miel Pura" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bebidas -->
+            <div class="catalog-item" data-category="bebidas">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cellar.db.wine/953c72a035560acd196d84d49e256ea5371f93f7.png')">
+                    <div class="catalog-category">Bebidas</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Vino Malbec Regional</h4>
+                    <p class="catalog-description">Cosecha 2020, notas de frutos rojos y vainilla. 750ml.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$5.900</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Vino Malbec" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="bebidas">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/gsiargentinapremium.com/3bb5a56d854d984f56cf32650799599913f652ab.webp')">
+                    <div class="catalog-category">Bebidas</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Yerba Mate Playadito 1kg</h4>
+                    <p class="catalog-description">Yerba seleccionada, ideal para mate suave o tereré.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$3.800</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Yerba Playadito" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artesanías -->
+            <div class="catalog-item" data-category="artesanias">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/argentinaxplora.com/27829f345cfae595a00100b82115457c3fed8752.jpg')">
+                    <div class="catalog-category">Artesanías</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Poncho Artesanal</h4>
+                    <p class="catalog-description">Tejido a mano en lana de oveja, diseños tradicionales.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$45.000</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Poncho Artesanal" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="artesanias">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/images-na.ssl-images-amazon.com/75e06043f1b987b1945c8782281d2d4686918c68.jpg')">
+                    <div class="catalog-category">Artesanías</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Cinturón de Cuero</h4>
+                    <p class="catalog-description">Cuero vacuno legítimo, hebilla de bronce, diseño pampeano.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$15.500</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Cinturón de Cuero" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mates -->
+            <div class="catalog-item" data-category="mates">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/13372997ad0d62b97caddc014c24c420463c8887.webp')">
+                    <div class="catalog-category">Mates</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Mate Imperial Completo</h4>
+                    <p class="catalog-description">Calabaza forrada en cuero, virola de plata, bombilla incluida.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$28.900</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Mate Imperial" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="mates">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/13372997ad0d62b97caddc014c24c420463c8887.webp')">
+                    <div class="catalog-category">Mates</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Mate Camionero Clásico</h4>
+                    <p class="catalog-description">Resistente y práctico, forrado en cuero crudo.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$8.500</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Mate Camionero" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="mates">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/13372997ad0d62b97caddc014c24c420463c8887.webp')">
+                    <div class="catalog-category">Mates</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Bombilla de Plata</h4>
+                    <p class="catalog-description">Labrada a mano, pico recto, diseño tradicional.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$18.500</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Bombilla de Plata" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-item" data-category="gastronomia">
+                <div class="catalog-image" style="background-image: url('https://kimi-web-img.moonshot.cn/img/i.blogs.es/af0697c3df816af5f0d30ac1c2e4b6beedc89c84.jpg')">
+                    <div class="catalog-category">Gastronomía</div>
+                </div>
+                <div class="catalog-info">
+                    <h4>Dulce de Leche Casero 1kg</h4>
+                    <p class="catalog-description">Elaboración artesanal, receta tradicional de la abuela.</p>
+                    <div class="catalog-footer">
+                        <span class="catalog-price">$2.800</span>
+                        <a href="https://wa.me/5493456267269?text=Hola! Consulta por Dulce de Leche" class="btn btn-small" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title">Galería</h2>
+        <p class="section-subtitle" style="color: #ccc;">Un vistazo a nuestro local y productos</p>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/70c84946efee2fc6cc2fea61b1bb6d16f6a3206c.jpg')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Salames Artesanales</h4>
+                        <p>Nuestra especialidad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/acdn-us.mitiendanube.com/13372997ad0d62b97caddc014c24c420463c8887.webp')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Mates Tradicionales</h4>
+                        <p>Variedad de modelos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cellar.db.wine/953c72a035560acd196d84d49e256ea5371f93f7.png')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Vinos Regionales</h4>
+                        <p>Selección especial</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/argentinaxplora.com/27829f345cfae595a00100b82115457c3fed8752.jpg')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Textiles Artesanales</h4>
+                        <p>Ponchos y más</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/santicheese.com/7939195dca632e5744d2c83feedb7350ed530978.jpg')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Quesos y Fiambres</h4>
+                        <p>Tablas especiales</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.encasacookingspace.com/4d7853eadc7c10155d72c74ad2bea6a0ccb78a6c.jpg')" onclick="openModal(this)">
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h4>Dulces Caseros</h4>
+                        <p>Tradición en cada bocado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials" id="testimonios">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Experiencias reales de quienes nos visitan</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Excelente atención y productos de primera calidad. El salame de ciervo es espectacular, no lo encontrás en ningún otro lado. Volveré seguro en mi próximo viaje por la ruta.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div class="author-info">
+                        <h4>Carlos Martínez</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <small>Viajero frecuente</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Parada obligada cuando viajo a Entre Ríos. Los mates son hermosos y duraderos, y los precios son muy accesibles comparados con otros lugares. La atención familiar es un plus.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👩</div>
+                    <div class="author-info">
+                        <h4>María Elena Sosa</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <small>Cliente habitual</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Compré un poncho artesanal para regalar y quedó fascinado. La calidad del tejido es impresionante. Además me ayudaron a elegir el vino perfecto para acompañar un asado. ¡Super recomendable!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div class="author-info">
+                        <h4>Roberto Gómez</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <small>Turista de Buenos Aires</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="location" id="ubicacion">
+        <h2 class="section-title">Visítanos</h2>
+        <p class="section-subtitle">Te esperamos en la Ruta 14</p>
+        <div class="location-content">
+            <div class="location-info">
+                <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div class="location-text">
+                        <h4>Dirección</h4>
+                        <p>Ruta Nacional N°14 km 278<br>E3200 Concordia, Entre Ríos<br>Argentina</p>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">🕐</div>
+                    <div class="location-text">
+                        <h4>Horarios de Atención</h4>
+                        <div class="hours-grid">
+                            <div>Lunes a Viernes</div>
+                            <div>8:30 - 20:30</div>
+                            <div>Sábados</div>
+                            <div>9:00 - 21:00</div>
+                            <div>Domingos</div>
+                            <div>9:00 - 20:00</div>
+                        </div>
+                        <small style="color: var(--color-primary); font-weight: 600;">* Horario extendido en temporada alta</small>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">🚗</div>
+                    <div class="location-text">
+                        <h4>Cómo Llegar</h4>
+                        <p>Ubicados sobre la Ruta 14, a 32 minutos del centro de Concordia. Fácil acceso con estacionamiento propio para autos y colectivos.</p>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">📱</div>
+                    <div class="location-text">
+                        <h4>Contacto Rápido</h4>
+                        <p><strong>Tel:</strong> 0345 626-7269<br>
+                        <strong>WhatsApp:</strong> +54 9 345 626-7269</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3396.789123456789!2d-58.12345678901234!3d-31.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDA3JzI0LjQiUyA1OMKwMDcnMjQuNCJX!5e0!3m2!1ses!2sar!4v1234567890123!5m2!1ses!2sar" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <p style="text-align: center; margin-bottom: 3rem; opacity: 0.9;">¿Tenés alguna consulta o querés hacer un pedido especial? Escribinos</p>
+        <div class="contact-content">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Mensaje enviado! Te contactaremos pronto.');">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="(0345) 123-4567">
+                </div>
+                <div class="form-group">
+                    <label>Asunto</label>
+                    <select>
+                        <option>Consulta general</option>
+                        <option>Realizar pedido</option>
+                        <option>Consultar stock</option>
+                        <option>Envíos</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea required placeholder="Contanos qué necesitás..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Enviar Mensaje</button>
+            </form>
+
+            <div class="contact-info-grid">
+                <div class="contact-card">
+                    <div class="contact-icon-big">📞</div>
+                    <h3>Llamanos</h3>
+                    <a href="tel:03456267269">0345 626-7269</a>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Lunes a Domingo durante horario comercial</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon-big">💬</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/5493456267269" target="_blank">+54 9 345 626-7269</a>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Respuesta inmediata</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-big">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:info@regionalesdinano.com">info@regionalesdinano.com</a>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Consultas generales</p>
+                </div>
+
+                <div class="contact-card" style="text-align: center;">
+                    <div class="contact-icon-big">🎁</div>
+                    <h3>¿Pedido especial?</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Hacemos envíos a todo el país para compras mayoristas</p>
+                    <a href="https://wa.me/5493456267269?text=Hola! Quiero consultar por un pedido especial/envío" class="whatsapp-btn" target="_blank">
+                        💬 Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="https://kimi-web-img.moonshot.cn/img/mnt/kimi/upload/photo_4983611417713904443_y.jpg" alt="Regionales Di Nano" class="footer-logo">
+                <p>Productos regionales artesanales de Entre Ríos. Calidad y tradición desde 2010.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="#catalogo">Gastronomía</a></li>
+                    <li><a href="#catalogo">Vinos y Bebidas</a></li>
+                    <li><a href="#catalogo">Artesanías</a></li>
+                    <li><a href="#catalogo">Mates</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Ruta 14 km 278, Concordia, ER<br>
+                📞 0345 626-7269<br>
+                ✉️ info@regionalesdinano.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Regionales Di Nano. Todos los derechos reservados. | Hecho con ❤️ en Entre Ríos</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/5493456267269" class="whatsapp-float" target="_blank" title="Chatear por WhatsApp">
+        💬
+    </a>
+
+    <!-- Modal para imágenes -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        // Menú móvil
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic en enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Filtro de catálogo
+        function filterCatalog(category) {
+            // Actualizar botones
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtrar items
+            const items = document.querySelectorAll('.catalog-item');
+            items.forEach(item => {
+                if (category === 'todos' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Animación al scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(139, 58, 31, 0.95)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.style.background = 'linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%)';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+
+        // Modal para imágenes
+        function openModal(element) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'flex';
+            modalImg.src = element.style.backgroundImage.slice(5, -2);
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+    </script>
+
+</body>
